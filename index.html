@@ -414,7 +414,7 @@ async function rule(raw){let q=raw;try{q=decodeURIComponent(raw)}catch{}q=q.trim
   if(!r.found){m.textContent='No page has that name.'+(r.related.length?' These come closest.':' Try fewer words, or check the spelling.');return}
   m.textContent='';o.append(mk('h3',r.heading||r.title));const f=mk('p','','fine');if(r.heading){f.append('Part of ');const w=mk('a',r.title);w.href='#rule:'+encodeURIComponent(r.title);f.append(w,' · ')}const s=mk('a','See it on the AD&D 2nd Edition wiki');s.href=r.url;s.target='_blank';s.rel='noopener noreferrer';f.append(s,' (CC BY-SA)');o.append(f);
   if(r.stats){const d=mk('div','','rt'),t=mk('table');d.tabIndex=0;if(r.stats.names.length){const h=mk('tr');h.append(mk('td'));r.stats.names.forEach(n=>h.append(mk('th',n)));t.append(h)}r.stats.rows.forEach(([l,...v])=>{const row=mk('tr');row.append(mk('th',l));v.forEach(x=>row.append(mk('td',x)));t.append(row)});d.append(t);o.append(d)}
-  const b=mk('div','','rb');b.append(r.body);o.append(b);o.hidden=false}
+  const b=mk('div','','rb');b.append(r.body);o.append(b);o.hidden=false;if(!$('#rules').hidden)$('#rules').scrollIntoView()}
  catch(e){if(me!==asked)return;ruled='';m.textContent='The wiki can’t be reached right now. Check your connection and try again.'}}
 $('#rf').addEventListener('submit',e=>{e.preventDefault();const h='#rule:'+encodeURIComponent($('#ri').value.trim());if(h==='#rule:')return;if(location.hash===h)route();else location.hash=h});
 
